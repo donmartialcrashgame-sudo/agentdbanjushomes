@@ -84,7 +84,7 @@ let verifiedBusinessPlaceId='';$('address').addEventListener('input',()=>{verifi
  const wizard=document.createElement('div');wizard.id='dbhOnboardWizard';wizard.className='onboard-wizard';
  const panels=groups.map(g=>{const p=document.createElement('section');p.className='onboard-panel';const head=document.createElement('div');head.className='onboard-wizard-head';head.innerHTML='<div class="onboard-wizard-icon"><i class="fa-solid '+g.icon+'"></i></div><h3>'+g.title+'</h3><p>'+g.desc+'</p>';const inner=document.createElement('div');inner.className='grid';p.append(head,inner);wizard.append(p);return p});
  const assigned=new Set();
- groups.forEach((g,i)=>g.ids.forEach(id=>{const n=nodes.find(el=>el.querySelector('#'+id));if(n){panels[i].querySelector('.grid').append(n);assigned.add(n)}}));
+ groups.forEach((g,i)=>g.ids.forEach(id=>{const n=nodes.find(el=>el.matches('#'+id)||el.querySelector('#'+id));if(n){panels[i].querySelector('.grid').append(n);assigned.add(n)}}));
  nodes.filter(n=>!assigned.has(n)).forEach(n=>panels[3].querySelector('.grid').append(n));
  grid.replaceWith(wizard);
  const nav=document.createElement('div');nav.className='onboard-wizard-nav';nav.innerHTML='<button type="button" class="btn" id="dbhOnboardBack" style="display:none"><i class="fa-solid fa-arrow-left"></i> Back</button><button type="button" class="btn primary" id="dbhOnboardNext">Next section <i class="fa-solid fa-arrow-right"></i></button>';

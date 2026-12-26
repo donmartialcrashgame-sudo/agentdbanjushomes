@@ -26,7 +26,7 @@
       NAV.map(function(n){
         var extra=n[3] ? ' id="'+n[3]+'"' : '';
         var icon=n[1]==='svg-wallet'?'<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>':'<i class="fa-solid '+n[1]+'"></i>';
-        return '<a'+extra+' href="'+n[0]+'" data-page="'+n[0]+'">'+icon+'<span>'+n[2]+'</span></a>';
+        return '<a'+extra+' href="'+n[0].replace(/\.html$/,'')+'" data-page="'+n[0]+'">'+icon+'<span>'+n[2]+'</span></a>';
       }).join('')+
       '</nav>';
   }
@@ -99,9 +99,31 @@
       else document.body.insertBefore(side,document.body.firstChild);
     }
     side.innerHTML=sidebarMarkup();
+
+  function cleanInternalPageLinks(root){
+    (root||document).querySelectorAll('a[href]').forEach(function(anchor){
+      const raw=anchor.getAttribute('href');
+      if(!raw||raw.charAt(0)==='#'||/^(?:[a-z]+:|\/\/)/i.test(raw))return;
+      const hash=raw.indexOf('#')>=0?raw.slice(raw.indexOf('#')):'';
+      const query=raw.indexOf('?')>=0?raw.slice(raw.indexOf('?'),raw.indexOf('#')>=0?raw.indexOf('#'):undefined):'';
+      const path=raw.split(/[?#]/)[0];
+      if(/\.html$/i.test(path))anchor.setAttribute('href',path.slice(0,-5)+query+hash);
+    });
+  }
+  cleanInternalPageLinks();
+  if(window.MutationObserver){
+    const routeObserver=new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type==='attributes'&&record.target.matches&&record.target.matches('a[href]'))cleanInternalPageLinks(record.target.parentNode||document);
+        record.addedNodes&&record.addedNodes.forEach(function(node){if(node.nodeType===1){if(node.matches&&node.matches('a[href]'))cleanInternalPageLinks(node.parentNode||document);else cleanInternalPageLinks(node);}});
+      });
+    });
+    routeObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+  }
+
     injectStyles();
     let bottom=document.getElementById('dbhBottomNav');
-    if(!bottom){bottom=document.createElement('nav');bottom.id='dbhBottomNav';bottom.setAttribute('aria-label','Main navigation');bottom.innerHTML='<a href="dashboard.html" data-bottom-page="dashboard.html"><i class="fa-solid fa-house"></i><span>Home</span></a><a href="properties.html" data-bottom-page="properties.html"><i class="fa-solid fa-building"></i><span>My Properties</span></a><a href="agent-documents.html" data-bottom-page="agent-documents.html"><i class="fa-solid fa-shield-halved"></i><span>Verification</span></a><a href="settings.html" data-bottom-page="settings.html"><i class="fa-solid fa-user"></i><span>Me</span></a>';document.body.appendChild(bottom);}
+    if(!bottom){bottom=document.createElement('nav');bottom.id='dbhBottomNav';bottom.setAttribute('aria-label','Main navigation');bottom.innerHTML='<a href="dashboard" data-bottom-page="dashboard.html"><i class="fa-solid fa-house"></i><span>Home</span></a><a href="properties" data-bottom-page="properties.html"><i class="fa-solid fa-building"></i><span>My Properties</span></a><a href="agent-documents" data-bottom-page="agent-documents.html"><i class="fa-solid fa-shield-halved"></i><span>Verification</span></a><a href="settings" data-bottom-page="settings.html"><i class="fa-solid fa-user"></i><span>Me</span></a>';document.body.appendChild(bottom);}
 
     const inLayout=!!side.closest('.shell,.layout');
     side.classList.toggle('dbh-floating-sidebar',!inLayout);
@@ -130,7 +152,7 @@
     window.addEventListener('resize',function(){if(window.innerWidth>900) closeSidebar();});
 
 
-    const page=(location.pathname.split('/').pop()||'dashboard.html').toLowerCase();
+    const page=((location.pathname.split('/').pop()||'dashboard').toLowerCase().replace(/\.html$/,'')+'.html');
     document.querySelectorAll('#dbhSidebar nav a[data-page]').forEach(function(a){
       a.classList.toggle('active',a.dataset.page===page||(page==='view-receipt.html'&&a.dataset.page==='payment-result.html'));
     });
@@ -159,7 +181,7 @@
           if(open){
             link.classList.remove('disabled');
             link.classList.add('unlocked');
-            link.href=link.dataset.page;
+            link.href=link.dataset.page.replace(/\.html$/,'');
             link.removeAttribute('aria-disabled');
             if(lock) lock.remove();
             if(link.dataset.page==='properties.html'){const b=bottom.querySelector('[data-bottom-page="properties.html"]');if(b)b.classList.remove('disabled');}
@@ -185,9 +207,9 @@
         const schedule=await client.from('agent_working_hours').select('weekly_hours').eq('user_id',uid).maybeSingle();
         const hours=schedule.data?.weekly_hours||{};
         const scheduleReady=!schedule.error&&Object.values(hours).some(function(day){return day&&day.closed===false&&day.open&&day.close});
-        const currentPage=(location.pathname.split('/').pop()||'dashboard.html').toLowerCase();
+        const currentPage=((location.pathname.split('/').pop()||'dashboard').toLowerCase().replace(/\.html$/,'')+'.html');
         const gatedPages=['properties.html','add-property.html','activity.html','enquiries.html'];
-        if(!scheduleReady&&gatedPages.includes(currentPage)){location.replace('dashboard.html');return;}
+        if(!scheduleReady&&gatedPages.includes(currentPage)){location.replace('/dashboard');return;}
         const q=await client.from('agent_applications').select('full_name,email,status,session_status,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(1).maybeSingle();
         const a=q&&q.data;
         const nameEl=document.getElementById('name'),emailEl=document.getElementById('email');

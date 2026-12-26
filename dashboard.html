@@ -327,7 +327,7 @@ function scheduleAgentSetupReminder(app,user){
  remaining.slice(0,4).forEach(task=>{const row=document.createElement('div');row.className='setup-reminder-item';const icon=document.createElement('i');icon.className='fa-regular fa-circle';const label=document.createElement('span');label.textContent=task.label;row.append(icon,label);list.appendChild(row)});
  if(remaining.length>4){const more=document.createElement('div');more.className='setup-reminder-item';more.textContent='+'+(remaining.length-4)+' more setup items';list.appendChild(more)}
  const close=()=>panel.classList.remove('show');
- $('setupReminderClose').onclick=close;$('setupReminderLater').onclick=close;$('setupReminderGo').onclick=()=>{location.href='settings.html'};
+ $('setupReminderClose').onclick=close;$('setupReminderLater').onclick=close;$('setupReminderGo').onclick=()=>{location.href='/settings'};
  window.setTimeout(()=>panel.classList.add('show'),60000);
 }
 function countText(id,count){const el=$(id);if(el)el.textContent=typeof count==='number'?count.toLocaleString('en-NG'):'—'}
@@ -373,7 +373,7 @@ async function loadDashboardMetrics(userId){
 async function boot(){
   try{
     const {data:sessionData,error:sessionError}=await S.auth.getSession();
-    if(sessionError||!sessionData.session){location.href='login.html';return}
+    if(sessionError||!sessionData.session){location.href='/login';return}
     const user=sessionData.session.user;
 
     const {count:unreadCount,error:notificationError}=await S.from('dbh_notifications').select('id',{count:'exact',head:true}).eq('recipient_email',String(user.email||'').toLowerCase()).eq('is_read',false);
@@ -381,7 +381,7 @@ async function boot(){
 
     const {data:app,error:appError}=await S.from('agent_applications').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
     if(appError){console.error(appError);showMessage('We could not load your application right now. Please refresh the page.','err');return}
-    if(!app){location.href='agent-onboarding.html';return}
+    if(!app){location.href='/agent-onboarding';return}
 
     const fullName=app.full_name||user.user_metadata?.full_name||'DBH Agent';
     if($('name')) $('name').textContent=fullName;
@@ -399,7 +399,7 @@ async function boot(){
     $('welcome').textContent='Welcome back, '+fullName.trim().split(/\s+/)[0];
     if($('verifiedBadge')) $('verifiedBadge').classList.toggle('show',verified);
     if($('headerName')) $('headerName').textContent=fullName.trim().split(/\s+/)[0];
-    if($('headerProfile')) $('headerProfile').onclick=()=>{location.href='settings.html'};
+    if($('headerProfile')) $('headerProfile').onclick=()=>{location.href='/settings'};
     if($('topDate')) $('topDate').textContent=new Intl.DateTimeFormat('en-NG',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
 
     const {data:settings,error:settingsError}=await S.from('agent_settings').select('*').eq('id',true).maybeSingle();
@@ -452,7 +452,7 @@ async function boot(){
     dbhHoursReady=!hoursError&&!!workingHours&&Object.values(workingHours.weekly_hours||{}).some(day=>day&&day.closed===false&&day.open&&day.close);
     const unlocked=paid&&verified&&!suspended;
     setToolAccess(unlocked);
-    if(!dbhHoursReady){setToolAccess(false);$('dbhHoursGate').classList.add('show');$('dbhHoursGateButton').onclick=()=>location.href='settings.html#working-hours';}
+    if(!dbhHoursReady){setToolAccess(false);$('dbhHoursGate').classList.add('show');$('dbhHoursGateButton').onclick=()=>location.href='/settings#working-hours';}
 
     if(paid){
       $('paymentReminder').hidden=true;

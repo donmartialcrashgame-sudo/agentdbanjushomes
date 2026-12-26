@@ -93,17 +93,32 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.shell{grid
 @media(prefers-reduced-motion:reduce){.dbh-tour-card,.dbh-tour-progress span{animation:none!important;transition:none!important}}
 .dbh-tour-success[hidden]{display:none!important}.dbh-tour-success{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:18px;background:rgba(2,15,31,.72);backdrop-filter:blur(7px);animation:dbhSuccessFade .22s ease both}.dbh-tour-success-card{position:relative;isolation:isolate;overflow:hidden;width:min(440px,100%);padding:30px 28px 25px;text-align:center;border:1px solid #dbeafe;border-radius:28px;background:linear-gradient(155deg,#fff 0%,#f5faff 100%);box-shadow:0 30px 100px #0005;animation:dbhSuccessPop .36s cubic-bezier(.2,.8,.2,1) both}.dbh-success-glow{position:absolute;z-index:-1;width:240px;height:180px;top:-100px;left:calc(50% - 120px);border-radius:50%;background:#bfdbfe;filter:blur(45px);opacity:.7}.dbh-success-close{position:absolute;top:13px;right:13px;width:34px;height:34px;border:1px solid #e2e8f0;border-radius:11px;background:#fff;color:#64748b;cursor:pointer}.dbh-success-gif{display:block;width:104px;height:104px;object-fit:contain;margin:0 auto 7px}.dbh-success-kicker{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #bbf7d0;border-radius:99px;background:#f0fdf4;color:#15803d;font-size:9px;font-weight:900;letter-spacing:.1em}.dbh-tour-success-card h2{margin:16px 0 9px;color:#082e55;font-size:clamp(23px,5vw,29px);letter-spacing:-.04em}.dbh-tour-success-card p{margin:0 auto;color:#526275;font-size:12px;line-height:1.8;max-width:350px}.dbh-success-tip{display:flex;align-items:flex-start;gap:10px;margin:19px 0;padding:12px 13px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-align:left;color:#315777;font-size:10px;line-height:1.65}.dbh-success-tip>i{margin-top:2px;color:#0b63ce}.dbh-success-done{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;padding:13px 16px;border:0;border-radius:13px;background:linear-gradient(110deg,#0b63ce,#084b9c);color:#fff;font-size:11px;font-weight:900;box-shadow:0 9px 22px #0b63ce2c;cursor:pointer;transition:transform .18s,box-shadow .18s}.dbh-success-done:hover{transform:translateY(-2px);box-shadow:0 13px 28px #0b63ce38}@keyframes dbhSuccessFade{from{opacity:0}to{opacity:1}}@keyframes dbhSuccessPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}@media(max-width:480px){.dbh-tour-success{padding:12px}.dbh-tour-success-card{padding:26px 20px 20px;border-radius:23px}.dbh-success-gif{width:88px;height:88px}}@media(prefers-reduced-motion:reduce){.dbh-tour-success,.dbh-tour-success-card,.dbh-success-done{animation:none!important;transition:none!important}}
 
+
+/* Expanded agent workspace tools */
+.workspace-tools{margin:24px 0 4px}
+.workspace-tools-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:12px}
+.workspace-tools-head h2{margin:0;color:#123553;font-size:16px;letter-spacing:-.02em}
+.workspace-tools-head p{margin:5px 0 0;color:#71849a;font-size:10px;line-height:1.5}
+.workspace-tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.workspace-tool{position:relative;display:flex;align-items:flex-start;gap:11px;min-width:0;padding:16px 14px;background:linear-gradient(145deg,#fff,#f9fcff);border:1px solid #e1eaf4;border-radius:17px;box-shadow:0 8px 22px rgba(16,47,82,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.workspace-tool:hover{transform:translateY(-3px);border-color:#b9d5f3;box-shadow:0 15px 28px rgba(11,99,206,.09)}
+.workspace-tool-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:13px;background:#eaf3ff;color:#0b63ce;font-size:16px}
+.workspace-tool-icon.green{background:#ecfdf3;color:#15803d}.workspace-tool-icon.violet{background:#f3efff;color:#7653c6}.workspace-tool-icon.orange{background:#fff4e8;color:#d97706}
+.workspace-tool-copy{min-width:0;flex:1}.workspace-tool-copy strong{display:block;color:#163957;font-size:10px;line-height:1.35}.workspace-tool-copy span{display:block;margin-top:5px;color:#7b8da2;font-size:9px;line-height:1.5}
+.workspace-tool-arrow{position:absolute;right:12px;top:13px;color:#a0afbf;font-size:9px}
+@media(max-width:1100px){.workspace-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.workspace-tools-head{display:block}.workspace-tool-grid{grid-template-columns:1fr}.workspace-tool{padding:14px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="dashboard.html">
+  <a class="brand" href="dashboard">
     <span class="brand-logo"><img src="https://dbanjushomes.online/dbh-logo.jpg" alt="DBH"></span>
     <span class="brand-copy"><strong>D Banjus Homes</strong><small>AGENT WORKSPACE</small></span>
   </a>
   <div class="top-centre"><span class="live-pill"><i></i> Agent workspace</span><span class="top-date" id="topDate">Today</span></div>
   <div class="top-actions">
-    <a class="icon bell" aria-label="Notifications" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i><span class="dot" id="notificationCount">0</span></a>
+    <a class="icon bell" aria-label="Notifications" href="notifications" title="Notifications"><i class="fa-regular fa-bell"></i><span class="dot" id="notificationCount">0</span></a>
     <button class="icon menu-btn" id="dbhMenu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
     <button class="profile-chip" id="headerProfile" type="button" aria-label="Agent profile"><span id="headerAvatar"><i class="fa-solid fa-user"></i></span><span class="profile-name" id="headerName">Agent</span></button>
     <button class="icon logout" id="logout" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
@@ -123,7 +138,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.shell{grid
 <i class="fa-solid fa-circle-info" id="noticeIcon"></i>
 <div><b id="noticeTitle">Your registration application is in progress.</b><p id="noticeText">Registration payment and verification are separate stages. DBH Admin approval is required before agent tools are activated.</p></div>
 </div>
-<div class="payment-reminder" id="paymentReminder" hidden><span><strong>Registration payment pending</strong><small>Your agent tools remain locked until payment and DBH verification are complete.</small></span><a href="payment.html" class="wallet-open-btn">Complete payment</a></div>
+<div class="payment-reminder" id="paymentReminder" hidden><span><strong>Registration payment pending</strong><small>Your agent tools remain locked until payment and DBH verification are complete.</small></span><a href="payment" class="wallet-open-btn">Complete payment</a></div>
 
 <div class="payment-modal-backdrop" id="paymentBackdrop" hidden>
 <section class="payment payment-modal" id="paymentCard">
@@ -132,7 +147,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.shell{grid
 <h2 id="paymentTitle">Complete your DBH registration</h2>
 <p id="paymentText">Pay the current registration fee securely through Flutterwave. After successful payment, you can hide this payment card from your dashboard.</p>
 <div class="payment-actions">
-<a class="paybtn" id="pay" href="payment.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Pay registration fee</span></a>
+<a class="paybtn" id="pay" href="payment"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Pay registration fee</span></a>
 <button class="dismissbtn" type="button" id="payLater"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>Pay later — go to dashboard</span></button>
 </div>
 <div id="msg" class="msg"></div>
@@ -152,8 +167,8 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.shell{grid
     <h2>Your property business, all in one place.</h2>
     <p>Track your listings, verification, customer activity and account progress from one professional workspace.</p>
     <div class="hero-actions">
-      <a href="#" data-href="add-property.html" id="addPropertyHero" class="hero-btn" aria-disabled="true"><i class="fa-solid fa-plus"></i> Add a property</a>
-      <a href="#" data-href="properties.html" id="browsePropertiesHero" class="hero-btn ghost" aria-disabled="true"><i class="fa-solid fa-house"></i> View properties</a>
+      <a href="#" data-href="add-property" id="addPropertyHero" class="hero-btn" aria-disabled="true"><i class="fa-solid fa-plus"></i> Add a property</a>
+      <a href="#" data-href="properties" id="browsePropertiesHero" class="hero-btn ghost" aria-disabled="true"><i class="fa-solid fa-house"></i> View properties</a>
     </div>
   </div>
   <div class="hero-orbit" aria-hidden="true">
@@ -164,9 +179,19 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.shell{grid
 </section>
 
 <section class="quick-row" aria-label="Quick links">
-  <a class="quick-card gated-link" id="quickProperties" data-href="activity.html" href="#" aria-disabled="true"><div class="quick-icon"><i class="fa-solid fa-chart-line"></i></div><div><b>Business activity</b><span>Review listing views and enquiries</span></div><i class="fa-solid fa-arrow-right"></i></a>
-  <a class="quick-card" id="quickVerification" href="agent-documents.html"><div class="quick-icon green"><i class="fa-solid fa-shield-halved"></i></div><div><b>Trust & verification</b><span>Review your documents and status</span></div><i class="fa-solid fa-arrow-right"></i></a>
-  <a class="quick-card gated-link" id="quickAdd" data-href="add-property.html" href="#" aria-disabled="true"><div class="quick-icon orange"><i class="fa-solid fa-plus"></i></div><div><b>List a property</b><span>Add photos and property details</span></div><i class="fa-solid fa-arrow-right"></i></a>
+  <a class="quick-card gated-link" id="quickProperties" data-href="activity" href="#" aria-disabled="true"><div class="quick-icon"><i class="fa-solid fa-chart-line"></i></div><div><b>Business activity</b><span>Review listing views and enquiries</span></div><i class="fa-solid fa-arrow-right"></i></a>
+  <a class="quick-card" id="quickVerification" href="agent-documents"><div class="quick-icon green"><i class="fa-solid fa-shield-halved"></i></div><div><b>Trust & verification</b><span>Review your documents and status</span></div><i class="fa-solid fa-arrow-right"></i></a>
+  <a class="quick-card gated-link" id="quickAdd" data-href="add-property" href="#" aria-disabled="true"><div class="quick-icon orange"><i class="fa-solid fa-plus"></i></div><div><b>List a property</b><span>Add photos and property details</span></div><i class="fa-solid fa-arrow-right"></i></a>
+</section>
+
+<section class="workspace-tools" aria-labelledby="workspaceToolsTitle">
+  <div class="workspace-tools-head"><div><h2 id="workspaceToolsTitle">Your workspace tools</h2><p>Quick access to the services that help you manage your DBH agent account.</p></div></div>
+  <div class="workspace-tool-grid">
+    <a class="workspace-tool" href="inspection-bookings"><span class="workspace-tool-icon green"><i class="fa-solid fa-calendar-check"></i></span><span class="workspace-tool-copy"><strong>Inspection bookings</strong><span>Review customer inspection requests and your schedule.</span></span><i class="workspace-tool-arrow fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="workspace-tool" href="notifications"><span class="workspace-tool-icon violet"><i class="fa-solid fa-bell"></i></span><span class="workspace-tool-copy"><strong>Notifications</strong><span>Stay up to date with DBH messages and account changes.</span></span><i class="workspace-tool-arrow fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="workspace-tool" href="settings"><span class="workspace-tool-icon"><i class="fa-solid fa-user-gear"></i></span><span class="workspace-tool-copy"><strong>Profile & settings</strong><span>Update your professional details and working hours.</span></span><i class="workspace-tool-arrow fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="workspace-tool" href="wallet"><span class="workspace-tool-icon orange"><i class="fa-solid fa-wallet"></i></span><span class="workspace-tool-copy"><strong>Agent wallet</strong><span>View available balance and your DBH bank account details.</span></span><i class="workspace-tool-arrow fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
 </section>
 
 <section class="grid metrics-grid" aria-label="Account metrics">
@@ -176,13 +201,13 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.shell{grid
 <div class="card stat metric-card"><i class="fa-solid fa-shield-halved"></i><div><b id="verifyStat">Pending</b><span>Verification status</span></div></div>
 </section>
 <section class="section recent-section" aria-labelledby="recentHeading">
-  <div class="section-head"><div><h2 id="recentHeading">Recent listing activity</h2><p class="sub">Latest recorded views and contact actions on your properties.</p></div><a class="section-link" href="activity.html" data-requires-access="true">View activity <i class="fa-solid fa-arrow-right"></i></a></div>
+  <div class="section-head"><div><h2 id="recentHeading">Recent listing activity</h2><p class="sub">Latest recorded views and contact actions on your properties.</p></div><a class="section-link" href="activity" data-requires-access="true">View activity <i class="fa-solid fa-arrow-right"></i></a></div>
   <div class="activity-panel" id="recentActivity" aria-live="polite"><div class="activity-empty"><i class="fa-solid fa-chart-line"></i><div><strong>Loading your activity</strong><span>Your latest property activity will appear here.</span></div></div></div>
 </section>
 
 
 <section class="section" id="walletPreview" aria-labelledby="walletPreviewTitle">
-  <div class="section-head"><div><h2 id="walletPreviewTitle">Agent wallet</h2><p class="sub">Your wallet and permanent bank account for receiving eligible DBH deposits.</p></div><a class="section-link" href="wallet.html">Open wallet <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="section-head"><div><h2 id="walletPreviewTitle">Agent wallet</h2><p class="sub">Your wallet and permanent bank account for receiving eligible DBH deposits.</p></div><a class="section-link" href="wallet">Open wallet <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
   <div class="wallet-preview-card">
     <div class="wallet-preview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
     <div class="wallet-preview-copy"><strong id="walletPreviewTitleText">Wallet setup is available from your wallet page</strong><span id="walletPreviewText">Registration payment and DBH approval are required before wallet features can be activated.</span>
@@ -194,16 +219,16 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{min-width:0}.shell{grid
         <div class="wallet-preview-detail"><span>Account number</span><strong id="dashboardWalletNumber">Checking…</strong></div>
       </div>
     </div>
-    <a class="wallet-open-btn" href="wallet.html">View wallet</a>
+    <a class="wallet-open-btn" href="wallet">View wallet</a>
   </div>
 </section>
 
 <section class="section" id="agentToolsSection">
 <div class="section-head"><h2>Agent tools</h2><span class="unlock-note" id="toolState">LOCKED</span></div>
 <div class="tools">
-<a class="tool" id="propertyTool" data-href="properties.html" href="#" aria-disabled="true"><i class="fa-solid fa-house"></i><h3>My Properties</h3><p>View and manage properties submitted from your agent account.</p><span class="tool-link">Open properties <i class="fa-solid fa-arrow-right"></i></span></a>
-<a class="tool" id="addTool" data-href="add-property.html" href="#" aria-disabled="true"><i class="fa-solid fa-cloud-arrow-up"></i><h3>Add Property</h3><p>Submit property details, images and supporting documents for review.</p><span class="tool-link">Create listing <i class="fa-solid fa-arrow-right"></i></span></a>
-<a class="tool" id="enquiryTool" data-href="enquiries.html" href="#" aria-disabled="true"><i class="fa-solid fa-comments"></i><h3>Customer Enquiries</h3><p>Review customer interest and manage property-related conversations.</p><span class="tool-link">Open enquiries <i class="fa-solid fa-arrow-right"></i></span></a>
+<a class="tool" id="propertyTool" data-href="properties" href="#" aria-disabled="true"><i class="fa-solid fa-house"></i><h3>My Properties</h3><p>View and manage properties submitted from your agent account.</p><span class="tool-link">Open properties <i class="fa-solid fa-arrow-right"></i></span></a>
+<a class="tool" id="addTool" data-href="add-property" href="#" aria-disabled="true"><i class="fa-solid fa-cloud-arrow-up"></i><h3>Add Property</h3><p>Submit property details, images and supporting documents for review.</p><span class="tool-link">Create listing <i class="fa-solid fa-arrow-right"></i></span></a>
+<a class="tool" id="enquiryTool" data-href="enquiries" href="#" aria-disabled="true"><i class="fa-solid fa-comments"></i><h3>Customer Enquiries</h3><p>Review customer interest and manage property-related conversations.</p><span class="tool-link">Open enquiries <i class="fa-solid fa-arrow-right"></i></span></a>
 </div>
 </section>
 </main>
@@ -517,7 +542,7 @@ $('payLater').addEventListener('click',()=>{
 $('logout').onclick=async()=>{
   const button=$('logout');
   setButtonLoading(button,true,'Signing out...');
-  try{await S.auth.signOut();location.href='index.html'}catch(error){console.error(error);setButtonLoading(button,false,'')}
+  try{await S.auth.signOut();location.href="/"}catch(error){console.error(error);setButtonLoading(button,false,'')}
 };
 
 

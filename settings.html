@@ -247,10 +247,10 @@ async function saveWorkingHours(){
 $('saveWorkingHours').addEventListener('click',saveWorkingHours);
 
 async function load(){
- const {data,error}=await S.auth.getSession();if(error||!data.session){location.href='login.html';return}currentUser=data.session.user;
+ const {data,error}=await S.auth.getSession();if(error||!data.session){location.href='/login';return}currentUser=data.session.user;
  const q=await S.from('agent_applications').select('id,full_name,email,phone,whatsapp_number,business_name,business_type,state,city,address,bio,years_experience,license_number,social_links,profile_photo_url,status,session_status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
  if(q.error){console.error(q.error);show('We could not load your provider settings. Please refresh the page.','err');return}
- if(!q.data){location.href='agent-onboarding.html';return}
+ if(!q.data){location.href='/agent-onboarding';return}
  setForm(q.data,currentUser);
  try{await loadWorkingHours()}catch(e){console.error(e);$("workingHoursStatus").textContent="Could not load your working hours. Please refresh.";}
  paintDomainSetup(q.data.social_links||{});
@@ -401,8 +401,8 @@ async function saveAgentPrefs(){const p={enquiries:$('prefEnquiries').checked,pr
 $('savePrefs').onclick=saveAgentPrefs;
 $('saveEmailPrefs').onclick=saveAgentPrefs;
 $('refreshSession').onclick=async()=>{const b=$('refreshSession');loading(b,true,'Refreshing...');await load();loading(b,false,'Refresh account')};
-$('changePassword').onclick=async()=>{const email=currentUser?.email||$('email').value;if(!email)return;const {error}=await S.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login.html'});if(error)show('Could not send the password reset email. Please try again.','err');else show('A password reset link has been sent to your account email. Check your inbox.','ok')};
-$('logout').onclick=async()=>{await S.auth.signOut();location.href='index.html'};
+$('changePassword').onclick=async()=>{const email=currentUser?.email||$('email').value;if(!email)return;const {error}=await S.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login'});if(error)show('Could not send the password reset email. Please try again.','err');else show('A password reset link has been sent to your account email. Check your inbox.','ok')};
+$('logout').onclick=async()=>{await S.auth.signOut();location.href='/index'};
 load();
 </script>
 </body></html>

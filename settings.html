@@ -402,7 +402,7 @@ $('savePrefs').onclick=saveAgentPrefs;
 $('saveEmailPrefs').onclick=saveAgentPrefs;
 $('refreshSession').onclick=async()=>{const b=$('refreshSession');loading(b,true,'Refreshing...');await load();loading(b,false,'Refresh account')};
 $('changePassword').onclick=async()=>{const email=currentUser?.email||$('email').value;if(!email)return;const {error}=await S.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login'});if(error)show('Could not send the password reset email. Please try again.','err');else show('A password reset link has been sent to your account email. Check your inbox.','ok')};
-$('logout').onclick=async()=>{await S.auth.signOut();location.href='/index'};
+$('logout').onclick=async()=>{await S.auth.signOut();location.href="/"};
 load();
 </script>
 </body></html>

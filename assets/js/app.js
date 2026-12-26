@@ -156,7 +156,7 @@
     document.querySelectorAll('#dbhSidebar nav a[data-page]').forEach(function(a){
       a.classList.toggle('active',a.dataset.page===page||(page==='view-receipt.html'&&a.dataset.page==='payment-result.html'));
     });
-    const bottomActive=['properties.html','add-property.html','activity.html','activity-detail.html','enquiries.html'].includes(page)?'properties.html':['agent-documents.html','agent-document-view.html'].includes(page)?'agent-documents.html':['settings.html','wallet.html','withdraw.html'].includes(page)?'settings.html':'dashboard.html';
+    const bottomActive=['properties.html','add-property.html','activity.html','activity-detail.html','enquiries.html','inspection-bookings.html'].includes(page)?'properties.html':['agent-documents.html','agent-document-view.html'].includes(page)?'agent-documents.html':['settings.html','wallet.html','withdraw.html'].includes(page)?'settings.html':'dashboard.html';
     bottom.querySelectorAll('a[data-bottom-page]').forEach(function(a){a.classList.toggle('active',a.dataset.bottomPage===bottomActive);if(a.dataset.bottomPage===bottomActive)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     bottom.addEventListener('click',function(e){const link=e.target.closest('a.disabled');if(link){e.preventDefault();e.stopPropagation();}});
 

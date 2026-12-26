@@ -80,7 +80,9 @@
       '@keyframes dbhIconPop{0%{transform:scale(1)}45%{transform:scale(1.2) rotate(-4deg)}100%{transform:scale(1)}}'+
       '@keyframes dbhIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}'+
       '@keyframes dbhEyebrow{0%,100%{opacity:.82}50%{opacity:1;letter-spacing:.17em}}'+
-      '#dbhSidebar.dbh-floating-sidebar{position:fixed!important;left:0!important;top:0!important;width:250px!important;height:100vh!important;z-index:100!important}#dbhSidebar.dbh-floating-sidebar~.dbh-sidebar-overlay{z-index:99!important}.dbh-floating-sidebar~.top,.dbh-floating-sidebar~.wrap{margin-left:250px!important;width:calc(100% - 250px)!important}@media(max-width:900px){#dbhSidebar{position:fixed!important;z-index:100!important;left:-275px!important;top:72px!important;width:260px!important;height:calc(100vh - 72px)!important;transition:left .28s cubic-bezier(.2,.8,.2,1)!important;box-shadow:12px 0 35px rgba(0,0,0,.16)!important}#dbhSidebar.open{left:0!important}.dbh-sidebar-overlay.show{display:block!important}.dbh-floating-sidebar~.wrap,.dbh-floating-sidebar~main{margin-left:0!important}}'+
+      '#dbhSidebar.dbh-floating-sidebar{position:fixed!important;left:0!important;top:0!important;width:250px!important;height:100vh!important;z-index:100!important}#dbhSidebar.dbh-floating-sidebar~.dbh-sidebar-overlay{z-index:99!important}.dbh-floating-sidebar~.top,.dbh-floating-sidebar~.wrap{margin-left:250px!important;width:calc(100% - 250px)!important}'+
+      '#dbhBottomNav{display:none}'+
+      '@media(max-width:900px){#dbhSidebar{display:none!important}#dbhSidebar.open{display:none!important}.dbh-sidebar-overlay{display:none!important}#dbhBottomNav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:500!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.97)!important;border-top:1px solid #dbe5f0!important;box-shadow:0 -10px 30px rgba(6,43,82,.09)!important;backdrop-filter:blur(18px)!important}#dbhBottomNav a{min-width:0!important;min-height:54px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-radius:13px!important;color:#718096!important;text-decoration:none!important;font-size:9px!important;font-weight:850!important;line-height:1.1!important}#dbhBottomNav a i{font-size:17px!important;line-height:1!important}#dbhBottomNav a.active{color:#0b63ce!important;background:#edf5ff!important}#dbhBottomNav a.disabled{opacity:.4!important;pointer-events:none!important}body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}.top .menu-btn,.top #dbhMenu,.top .mobile-menu{display:none!important}.dbh-floating-sidebar~.wrap,.dbh-floating-sidebar~main{margin-left:0!important;width:100%!important}}'+
       '@media(prefers-reduced-motion:reduce){#dbhSidebar *,#dbhSidebar *:before,#dbhSidebar *:after{animation:none!important;transition:none!important}}';
     document.head.appendChild(style);
     const guard=document.createElement('style');guard.id='dbhSharedSidebarViewportGuard';guard.textContent="\n/* Keep the shared agent navigation inside its viewport on small screens. */\na.disabled[aria-disabled=\"true\"]{pointer-events:auto!important;cursor:not-allowed!important}#dbhSidebar{box-sizing:border-box!important;max-width:100vw!important;overscroll-behavior:contain!important}#dbhSidebar .nav a span{min-width:0!important;overflow-wrap:anywhere!important}#dbhSidebar .nav a .lock{flex:0 0 auto!important}@media(max-width:900px){#dbhSidebar{left:-275px!important;top:68px!important;width:min(260px,86vw)!important;max-width:86vw!important;height:calc(100dvh - 68px)!important;max-height:calc(100dvh - 68px)!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}#dbhSidebar.open{left:0!important}.dbh-sidebar-overlay{position:fixed!important;inset:68px 0 0!important;z-index:99!important;background:rgba(3,20,38,.42)!important;backdrop-filter:blur(2px)!important}}";document.head.appendChild(guard);
@@ -98,6 +100,8 @@
     }
     side.innerHTML=sidebarMarkup();
     injectStyles();
+    let bottom=document.getElementById('dbhBottomNav');
+    if(!bottom){bottom=document.createElement('nav');bottom.id='dbhBottomNav';bottom.setAttribute('aria-label','Main navigation');bottom.innerHTML='<a href="dashboard.html" data-bottom-page="dashboard.html"><i class="fa-solid fa-house"></i><span>Home</span></a><a href="properties.html" data-bottom-page="properties.html"><i class="fa-solid fa-building"></i><span>My Properties</span></a><a href="agent-documents.html" data-bottom-page="agent-documents.html"><i class="fa-solid fa-shield-halved"></i><span>Verification</span></a><a href="settings.html" data-bottom-page="settings.html"><i class="fa-solid fa-user"></i><span>Me</span></a>';document.body.appendChild(bottom);}
 
     const inLayout=!!side.closest('.shell,.layout');
     side.classList.toggle('dbh-floating-sidebar',!inLayout);
@@ -130,6 +134,9 @@
     document.querySelectorAll('#dbhSidebar nav a[data-page]').forEach(function(a){
       a.classList.toggle('active',a.dataset.page===page||(page==='view-receipt.html'&&a.dataset.page==='payment-result.html'));
     });
+    const bottomActive=['properties.html','add-property.html','activity.html','activity-detail.html','enquiries.html'].includes(page)?'properties.html':['agent-documents.html','agent-document-view.html'].includes(page)?'agent-documents.html':['settings.html','wallet.html','withdraw.html'].includes(page)?'settings.html':'dashboard.html';
+    bottom.querySelectorAll('a[data-bottom-page]').forEach(function(a){a.classList.toggle('active',a.dataset.bottomPage===bottomActive);if(a.dataset.bottomPage===bottomActive)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    bottom.addEventListener('click',function(e){const link=e.target.closest('a.disabled');if(link){e.preventDefault();e.stopPropagation();}});
 
     const statusEl=document.getElementById('status');
     const badge=document.getElementById('verifiedBadge');
@@ -155,12 +162,14 @@
             link.href=link.dataset.page;
             link.removeAttribute('aria-disabled');
             if(lock) lock.remove();
+            if(link.dataset.page==='properties.html'){const b=bottom.querySelector('[data-bottom-page="properties.html"]');if(b)b.classList.remove('disabled');}
           }else{
             link.classList.add('disabled');
             link.classList.remove('unlocked');
             link.href='#';
             link.setAttribute('aria-disabled','true');
             if(!lock){lock=document.createElement('i');lock.className='fa-solid fa-lock lock';link.appendChild(lock);}
+            if(link.dataset.page==='properties.html'){const b=bottom.querySelector('[data-bottom-page="properties.html"]');if(b)b.classList.add('disabled');}
           }
         });
       }
